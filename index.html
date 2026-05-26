@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WorkEarn India</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff008c,#7b61ff);
+min-height:100vh;
+padding:20px;
+overflow-x:hidden;
+}
+
+/* LOGIN */
+
+.login-box{
+width:100%;
+max-width:420px;
+background:white;
+padding:30px 25px;
+border-radius:30px;
+margin:auto;
+margin-top:30px;
+box-shadow:0 10px 35px rgba(0,0,0,0.2);
+text-align:center;
+animation:fadeIn 1s;
+}
+
+.logo{
+width:95px;
+height:95px;
+border-radius:24px;
+object-fit:cover;
+margin-bottom:15px;
+border:4px solid #ff008c;
+}
+
+.login-box h1{
+font-size:32px;
+margin-bottom:10px;
+color:#111827;
+}
+
+.login-box p{
+font-size:15px;
+color:#666;
+margin-bottom:25px;
+line-height:24px;
+}
+
+.input-box{
+margin-bottom:18px;
+text-align:left;
+}
+
+.input-box label{
+display:block;
+margin-bottom:8px;
+font-weight:bold;
+font-size:15px;
+color:#333;
+}
+
+.input-box input{
+width:100%;
+padding:16px;
+border:none;
+outline:none;
+background:#f3f4f6;
+border-radius:15px;
+font-size:15px;
+}
+
+.login-btn{
+width:100%;
+padding:17px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff008c,#7b61ff);
+color:white;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.login-btn:hover{
+transform:scale(1.03);
+}
+
+/* DASHBOARD */
+
+.dashboard{
+display:none;
+max-width:900px;
+margin:auto;
+animation:fadeIn 1s;
+}
+
+/* TOP */
+
+.top{
+background:white;
+padding:25px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+position:relative;
+overflow:hidden;
+}
+
+.top::before{
+content:"";
+position:absolute;
+width:200px;
+height:200px;
+background:rgba(255,0,140,0.1);
+border-radius:50%;
+top:-80px;
+right:-80px;
+}
+
+.top img{
+width:100px;
+height:100px;
+border-radius:24px;
+object-fit:cover;
+margin-bottom:15px;
+border:4px solid #ff008c;
+}
+
+.top h2{
+font-size:32px;
+margin-bottom:12px;
+color:#111827;
+}
+
+/* BALANCE */
+
+.balance{
+margin-top:20px;
+background:linear-gradient(135deg,#00c853,#14b844);
+padding:30px;
+border-radius:28px;
+color:white;
+font-size:46px;
+font-weight:bold;
+box-shadow:0 8px 25px rgba(0,255,100,0.35);
+animation:pulse 2s infinite;
+}
+
+.balance span{
+display:block;
+font-size:18px;
+margin-top:10px;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+margin-top:25px;
+}
+
+.card{
+background:white;
+padding:22px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h3{
+font-size:20px;
+margin-bottom:10px;
+color:#111827;
+}
+
+.card p{
+font-size:28px;
+font-weight:bold;
+color:#ff008c;
+}
+
+/* WITHDRAW */
+
+.withdraw-section{
+margin-top:30px;
+background:white;
+padding:28px;
+border-radius:30px;
+box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.withdraw-section h2{
+text-align:center;
+font-size:32px;
+margin-bottom:25px;
+}
+
+.withdraw-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.withdraw-card{
+background:#f9fafb;
+padding:22px;
+border-radius:22px;
+}
+
+.withdraw-card h3{
+font-size:24px;
+margin-bottom:18px;
+}
+
+.withdraw-card input{
+width:100%;
+padding:15px;
+margin-bottom:14px;
+border:none;
+outline:none;
+background:white;
+border-radius:14px;
+font-size:15px;
+border:1px solid #ddd;
+}
+
+.withdraw-card button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff008c,#7b61ff);
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.withdraw-card p{
+margin-top:15px;
+font-size:15px;
+color:#16a34a;
+font-weight:bold;
+}
+
+/* TELEGRAM */
+
+.telegram-btn{
+display:block;
+margin-top:30px;
+background:linear-gradient(45deg,#00c853,#14b844);
+color:white;
+text-decoration:none;
+text-align:center;
+padding:18px;
+border-radius:50px;
+font-size:24px;
+font-weight:bold;
+box-shadow:0 8px 20px rgba(0,255,100,0.3);
+}
+
+/* LIVE POPUP */
+
+.popup{
+position:fixed;
+bottom:20px;
+left:20px;
+background:white;
+padding:15px 20px;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+font-size:14px;
+animation:slide 1s;
+z-index:999;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes pulse{
+0%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.03);
+}
+100%{
+transform:scale(1);
+}
+}
+
+@keyframes slide{
+from{
+transform:translateX(-100px);
+opacity:0;
+}
+to{
+transform:translateX(0);
+opacity:1;
+}
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.withdraw-grid{
+grid-template-columns:1fr;
+}
+
+.balance{
+font-size:34px;
+}
+
+.top h2{
+font-size:26px;
+}
+
+.telegram-btn{
+font-size:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div class="login-box" id="loginBox">
+
+<img class="logo"
+src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=500&auto=format&fit=crop">
+
+<h1>WorkEarn India</h1>
+
+<p>
+Login to access your earning dashboard
+</p>
+
+<form onsubmit="loginUser(event)">
+
+<div class="input-box">
+<label>Mobile Number</label>
+<input type="text"
+id="mobile"
+placeholder="Enter Mobile Number"
+required>
+</div>
+
+<div class="input-box">
+<label>Password</label>
+<input type="password"
+id="password"
+placeholder="Enter Password"
+required>
+</div>
+
+<button type="submit" class="login-btn">
+Login Now
+</button>
+
+</form>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+<div class="top">
+
+<img
+src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=500&auto=format&fit=crop">
+
+<h2 id="welcomeUser">
+Welcome
+</h2>
+
+<div class="balance">
+₹10,0000
+<span>Today's Earnings</span>
+</div>
+
+</div>
+
+<!-- CARDS -->
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Income</h3>
+<p>₹30000</p>
+</div>
+
+<div class="card">
+<h3>Weekly Income</h3>
+<p>₹14,000</p>
+</div>
+
+<div class="card">
+<h3>Completed Tasks</h3>
+<p>248</p>
+</div>
+
+<div class="card">
+<h3>Withdrawal</h3>
+<p>₹10000</p>
+</div>
+
+</div>
+
+<!-- WITHDRAW -->
+
+<div class="withdraw-section">
+
+<h2>💳 Withdrawal Methods</h2>
+
+<div class="withdraw-grid">
+
+<div class="withdraw-card">
+
+<h3>UPI Withdrawal</h3>
+
+<input type="text"
+placeholder="Enter UPI ID"
+id="upiInput">
+
+<button onclick="saveUPI()">
+Save UPI
+</button>
+
+<p id="upiText"></p>
+
+</div>
+
+<div class="withdraw-card">
+
+<h3>Bank Withdrawal</h3>
+
+<input type="text"
+placeholder="Account Number"
+id="accInput">
+
+<input type="text"
+placeholder="IFSC Code"
+id="ifscInput">
+
+<button onclick="saveBank()">
+Save Bank
+</button>
+
+<p id="bankText"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TELEGRAM -->
+
+<a href="https://t.me/WorkEarnSupport"
+target="_blank"
+class="telegram-btn">
+
+🚀 Join Telegram Support
+
+</a>
+
+</div>
+
+<!-- LIVE POPUP -->
+
+<div class="popup" id="livePopup">
+🔥 Rahul earned ₹2500 today
+</div>
+
+<script>
+
+/* OTP LOGIN */
+
+function loginUser(event){
+
+event.preventDefault();
+
+let mobile =
+document.getElementById("mobile").value;
+
+if(mobile.length!=10){
+
+alert("Enter Valid Mobile Number");
+
+return;
+
+}
+
+/* GENERATE OTP */
+
+let otp =
+Math.floor(1000 + Math.random()*9000);
+
+alert("Your OTP is : " + otp);
+
+/* ENTER OTP */
+
+let userOtp =
+prompt("Enter OTP");
+
+/* VERIFY OTP */
+
+if(userOtp == otp){
+
+document.getElementById("loginBox").style.display="none";
+
+document.getElementById("dashboard").style.display="block";
+
+document.getElementById("welcomeUser").innerHTML =
+"Welcome " + mobile;
+
+}else{
+
+alert("Wrong OTP");
+
+}
+
+}
+
+/* SAVE UPI */
+
+function saveUPI(){
+
+let upi =
+document.getElementById("upiInput").value;
+
+if(upi==""){
+
+alert("Enter UPI ID");
+
+}else{
+
+document.getElementById("upiText").innerHTML =
+"✅ UPI Added : " + upi;
+
+}
+
+}
+
+/* SAVE BANK */
+
+function saveBank(){
+
+let acc =
+document.getElementById("accInput").value;
+
+let ifsc =
+document.getElementById("ifscInput").value;
+
+if(acc=="" || ifsc==""){
+
+alert("Fill all details");
+
+}else{
+
+document.getElementById("bankText").innerHTML =
+"✅ Bank Added Successfully";
+
+}
+
+}
+
+/* LIVE POPUP */
+
+let users = [
+
+"Rahul",
+"Vikash",
+"Aman",
+"Rohit",
+"Karan",
+"Sonu",
+"Aditya",
+"Ankit",
+"Sahil",
+"Raj",
+"Aryan",
+"Deepak",
+"Manish",
+"Ravi",
+"Pankaj",
+"Abhishek",
+"Sumit",
+"Nitin",
+"Shivam",
+"Akash"
+
+];
+
+function changePopup(){
+
+let randomName =
+users[Math.floor(Math.random()*users.length)];
+
+let randomMoney =
+Math.floor(Math.random()*4000)+1000;
+
+document.getElementById("livePopup").innerHTML =
+"🔥 " + randomName +
+" earned ₹" + randomMoney + " today";
+
+}
+
+setInterval(changePopup,3000);
+
+</script>
+
+</body>
+  </html>
